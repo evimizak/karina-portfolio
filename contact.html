@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Karina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Georgia%2Cserif' font-size='18' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      height: 100%;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
+    nav a:hover  { opacity: 1; }
+    nav a.active { opacity: 1; }
+
+    /* ── Page Header ── */
+    .page-header {
+      padding: 10rem 2rem 4.5rem;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.38;
+      margin-bottom: 1rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Viaoda Libre', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.03em;
+    }
+
+    .page-header .subtitle {
+      font-family: 'Pinyon Script', cursive;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3.2vw, 2.1rem);
+      opacity: 0.6;
+      margin-top: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Form Wrapper ── */
+    .form-section {
+      padding: 1rem 2rem 3rem;
+    }
+
+    .form-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      transition: opacity 0.32s ease;
+    }
+
+    .form-wrap.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Fields */
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 3rem;
+    }
+
+    .field input,
+    .field textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      padding: 0.7rem 0;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.25s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+
+    .field textarea {
+      resize: none;
+      min-height: 130px;
+      line-height: 1.8;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(255, 255, 255, 0.28);
+      font-weight: 300;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-bottom-color: var(--white);
+    }
+
+    /* Suppress Chrome autofill yellow background */
+    .field input:-webkit-autofill,
+    .field input:-webkit-autofill:hover,
+    .field input:-webkit-autofill:focus {
+      -webkit-text-fill-color: var(--white);
+      -webkit-box-shadow: 0 0 0 1000px var(--black) inset;
+      transition: background-color 9999s ease 0s;
+    }
+
+    /* Submit button */
+    .form-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3rem;
+      margin-top: 1rem;
+    }
+
+    .btn-submit {
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 1rem 3.2rem;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+
+    .btn-submit:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* Instagram link */
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.38;
+      transition: opacity 0.2s ease;
+    }
+
+    .social-link:hover {
+      opacity: 0.85;
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .social-link span {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* ── Thank You State ── */
+    .thank-you {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 2rem 0 5rem;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .thank-you.is-visible {
+      opacity: 1;
+    }
+
+    .thank-you__heading {
+      font-family: 'Viaoda Libre', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.03em;
+    }
+
+    .thank-you__body {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      opacity: 0.6;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      opacity: 0.35;
+    }
+
+    footer a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      opacity: 0.35;
+      transition: opacity 0.2s;
+    }
+
+    footer a:hover { opacity: 0.7; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header .section-label {
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+
+    .page-header h1 {
+      animation: fadeUp 0.9s 0.28s ease both;
+    }
+
+    .page-header .subtitle {
+      animation: fadeUp 0.9s 0.48s ease both;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .fade-in.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Scroll-to-top ── */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.25s ease;
+      z-index: 200;
+    }
+
+    .scroll-top.is-visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-3px);
+    }
+
+    .scroll-top svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--black);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      nav {
+        padding: 1rem 1.5rem;
+        gap: 1.2rem;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      nav a {
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+      }
+
+      .page-header {
+        padding: 8rem 1.5rem 3.5rem;
+      }
+
+      .form-section {
+        padding: 1rem 1.5rem 3rem;
+      }
+
+      .form-footer {
+        align-items: stretch;
+      }
+
+      .btn-submit {
+        text-align: center;
+        width: 100%;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <p class="section-label">Get in Touch</p>
+    <h1>Contact</h1>
+    <p class="subtitle">I would love to hear from you</p>
+  </header>
+
+  <button class="scroll-top" id="scroll-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Form Section -->
+  <section class="form-section">
+
+    <div class="form-wrap fade-in" id="form-wrap" style="transition-delay:0.2s">
+      <form id="contact-form" novalidate>
+
+        <div class="field">
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            autocomplete="name"
+            aria-label="Your name"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Email address"
+            autocomplete="email"
+            aria-label="Email address"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Tell me about your wedding — the date, the venue, and what you are looking for"
+            aria-label="Your message"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn-submit">Send Message</button>
+
+          <!-- Instagram link -->
+          <a
+            href="https://www.instagram.com/"
+            class="social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Karina on Instagram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>@karinaphotography</span>
+          </a>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Thank you message (shown after submit) -->
+    <div class="thank-you" id="thank-you" role="status" aria-live="polite">
+      <p class="thank-you__heading">Thank you.</p>
+      <p class="thank-you__body">I&rsquo;ll be in touch soon.</p>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Karina Photography. All rights reserved.</p>
+    <a href="mailto:hello@karinaphotography.com">hello@karinaphotography.com</a>
+  </footer>
+
+  <script>
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(function (el) { io.observe(el); });
+
+    var scrollBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', function () {
+      scrollBtn.classList.toggle('is-visible', window.scrollY > 400);
+    }, { passive: true });
+    scrollBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const form     = document.getElementById('contact-form');
+    const formWrap = document.getElementById('form-wrap');
+    const thankYou = document.getElementById('thank-you');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Fade the form out
+      formWrap.classList.add('is-fading');
+
+      setTimeout(() => {
+        formWrap.style.display = 'none';
+
+        // Reveal thank-you in the same space
+        thankYou.style.display = 'block';
+        // Force a reflow so the transition fires
+        thankYou.getBoundingClientRect();
+        thankYou.classList.add('is-visible');
+      }, 340);
+    });
+  </script>
+
+</body>
+</html>
